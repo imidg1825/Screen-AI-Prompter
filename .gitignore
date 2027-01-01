@@ -1,0 +1,42 @@
+# Local authorization secrets — never commit
+Authorization Keys.docx
+Authorization Key.doc
+Authorization Key.docx
+Groq ключ.doc
+Groq ключ.docx
+Грорк ключ.doc
+Грорк ключ.docx
+~$*
+.env
+.env.*
+
+# Local ChatGPT registration and tokens
+.local/
+**/.local/
+
+# Local virtual environment
+.venv/
+venv/
+.venv-build/
+
+# PyInstaller output
+build/
+dist/
+dist/public/
+
+# Dependencies, caches, and generated files
+node_modules/
+**/node_modules/
+experiments/chatgpt-sign-in/vendor/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyc
+*.log
+
+# Agent tooling is not required to reproduce the experimental stands
+.agents/
+skills-lock.json
+
+# Personal Windows executable (never publish)
+/Моя личная сборка/

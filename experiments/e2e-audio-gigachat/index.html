@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сквозной стенд: аудио → вопрос → GigaChat Ultra</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Сквозной эксперимент</h1>
+    <p class="note">
+      Только синтетическое тестовое аудио в браузере. Это не проверка Zoom или Телемоста.
+      Промежуточный текст и утверждения в модель не отправляются.
+    </p>
+    <button id="startBtn" type="button">Старт прогона</button>
+    <p id="status">Ожидание</p>
+    <audio id="player" preload="auto"></audio>
+    <table>
+      <thead>
+        <tr>
+          <th>Пример</th>
+          <th>Распознано</th>
+          <th>Выделенный вопрос</th>
+          <th>Ответ</th>
+          <th>Распознавание</th>
+          <th>Выделение</th>
+          <th>Первый текст модели</th>
+          <th>Полная задержка</th>
+          <th>Запросы</th>
+          <th>Метки от конца WAV</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <pre id="log"></pre>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

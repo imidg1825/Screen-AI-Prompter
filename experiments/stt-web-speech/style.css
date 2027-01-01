@@ -1,0 +1,55 @@
+body {
+  font-family: Segoe UI, sans-serif;
+  margin: 24px;
+  max-width: 980px;
+  color: #1b1b1b;
+}
+
+.note, .indicator {
+  background: #f4f1e8;
+  padding: 10px 12px;
+}
+
+label {
+  display: block;
+  margin: 8px 0;
+}
+
+button {
+  margin-right: 8px;
+  padding: 8px 12px;
+}
+
+pre, #eventLog {
+  background: #f6f6f6;
+  padding: 10px;
+  white-space: pre-wrap;
+}
+
+.error {
+  color: #8a1c1c;
+}
+
+.meter {
+  width: 100%;
+  height: 14px;
+  background: #ddd;
+}
+
+#rmsBar {
+  height: 14px;
+  width: 0;
+  background: #2b6cb0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}

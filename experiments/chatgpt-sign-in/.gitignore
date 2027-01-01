@@ -1,0 +1,4 @@
+node_modules/
+vendor/sign-in-with-chatgpt-devkit/node_modules/
+vendor/sign-in-with-chatgpt-devkit/**/node_modules/
+*.log

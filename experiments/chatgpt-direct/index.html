@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экранный суфлёр · Проверка Plus</title>
+<style>
+*{box-sizing:border-box}body{max-width:660px;margin:6vh auto;padding:20px;font:16px/1.5 system-ui;color:#172939;background:#f4f7fa}
+main{background:white;border:1px solid #dfe6eb;border-radius:20px;padding:clamp(16px,5vw,36px)}
+small{color:#17665c;font-weight:650}h1{font-size:28px;line-height:1.2;margin:.4em 0}
+button,select,textarea{font:inherit;border:1px solid #b5c5ce;padding:10px 15px;border-radius:9px;margin:10px 0}
+button{color:white;background:#123d42;border:none;cursor:pointer}button:disabled{opacity:.48;cursor:default}
+textarea,select{display:block;width:100%}a{color:#006d65}label{display:block;margin:12px 0}
+#status{background:#edf6f5;padding:12px;border-radius:8px}#answer{white-space:pre-wrap;overflow-wrap:any}
+#stop{background:transparent;color:#475668;text-decoration:underline}hr{border:0;border-top:1px solid #dae4e8}
+#status{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><small>ЭКРАННЫЙ СУФЛЁР　 /　 СТЕНД 02</small>
+<h1>Проверка ChatGPT Plus</h1>
+<p id="status" role="status">Подготовка…</p>
+<button id="login" disabled>Continue with ChatGPT</button>
+<section id="plan" hidden>
+<p>Проверьте аккаунт Plus в <a target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/settings/usage">ChatGPT → Settings → Usage ↗</a>. Отключите использование кредитов приложениями и автопополнение. Если подтвердить это нельзя, остановитесь.</p>
+<label><input id="plus" type="checkbox" autocomplete="off"> Подтверждаю расход только включённого лимита Plus. Использование кредитов отключено.</label>
+<button id="models" disabled>Получить модели</button>
+</section>
+<section id="test" hidden><label>Модель<select id="model"></select></label>
+<label>Тестовый вопрос<textarea id="question" maxlength="1000">Что такое генератор в Python? Ответь одним предложением.</textarea></label>
+<button id="ask" disabled>Отправить один вопрос</button></section>
+<div id="answer" aria-live="polite"></div><hr>
+<p>Вход в этой вкладке. Токены остаются в памяти локального сервера. После одной попытки генерации сеанс завершается.</p>
+<button id="stop" hidden>Остановить стенд</button></main><script src="/ui.js"></script></html>

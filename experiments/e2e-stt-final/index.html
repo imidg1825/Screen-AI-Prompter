@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка final Web Speech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Задержка final Web Speech</h1>
+    <p class="note">
+      Только синтетическое тестовое аудио. GigaChat не вызывается.
+      Конец WAV используется лишь для измерения. Решение об окончании речи
+      в коротком режиме берётся из тишины дорожки, не из маркера WAV.
+      Промежуточный текст не подставляется вместо final.
+    </p>
+    <button id="compareBtn" type="button">Сравнить natural и forced-1200</button>
+    <button id="shortBtn" type="button">Проверить silence-400</button>
+    <p id="status">Ожидание</p>
+    <audio id="player" preload="auto"></audio>
+    <table>
+      <thead>
+        <tr>
+          <th>Режим</th>
+          <th>Пример</th>
+          <th>Распознано</th>
+          <th>Выделенный вопрос</th>
+          <th>Final после WAV</th>
+          <th>Native final</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <pre id="log"></pre>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

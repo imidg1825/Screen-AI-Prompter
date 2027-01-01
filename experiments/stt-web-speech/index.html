@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стенд: Web Speech API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Стенд проверки Web Speech API</h1>
+    <p class="note">
+      Исследовательский стенд, не приложение. Ничего не записывает и не сохраняет.
+      Прогон использует только пять синтетических WAV. Микрофон и реальные созвоны не входят.
+      Успешный прошлый прогон подтвердил принцип, но не точность и не длинный сеанс.
+    </p>
+
+    <section>
+      <h2>Браузер и API</h2>
+      <pre id="apiStatus">Проверка…</pre>
+    </section>
+
+    <section>
+      <h2>Источник звука</h2>
+      <label><input type="radio" name="source" value="system" checked> Системный звук вкладки — getDisplayMedia с аудио</label>
+      <label><input type="radio" name="source" value="microphone"> Микрофон — только отдельный контроль, не этот сценарий</label>
+      <p id="sourceIndicator" class="indicator">Выбран источник: системный звук через getDisplayMedia</p>
+      <p id="phraseReady" class="indicator">Страница вопросов ещё не подготовлена</p>
+    </section>
+
+    <section>
+      <h2>Управление</h2>
+      <button id="startBtn" type="button">Старт</button>
+      <button id="stopBtn" type="button" disabled>Стоп</button>
+      <button id="probeBtn" type="button">Проверить приём аудиотрека</button>
+    </section>
+
+    <section>
+      <h2>Уровень захваченной дорожки</h2>
+      <p>RMS: <span id="rmsValue">—</span> &nbsp; Peak: <span id="peakValue">—</span></p>
+      <p>Максимум за сеанс: RMS <span id="maxRmsValue">—</span>, Peak <span id="maxPeakValue">—</span></p>
+      <div class="meter"><div id="rmsBar"></div></div>
+    </section>
+
+    <section>
+      <h2>Текущий текст</h2>
+      <p><strong>Промежуточный:</strong> <span id="interimText">—</span></p>
+      <p><strong>Финальный:</strong> <span id="finalText">—</span></p>
+    </section>
+
+    <section>
+      <h2>Фразы прогона</h2>
+      <table id="phraseTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ожидалось</th>
+            <th>Распознано</th>
+            <th>Задержка</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Диагностический исход</h2>
+      <pre id="outcomeBox">прогон ещё не завершён</pre>
+    </section>
+
+    <section>
+      <h2>Ошибка</h2>
+      <pre id="errorBox" class="error">нет</pre>
+    </section>
+
+    <section>
+      <h2>События</h2>
+      <ol id="eventLog"></ol>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

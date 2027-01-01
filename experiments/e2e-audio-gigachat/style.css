@@ -1,0 +1,5 @@
+body { font-family: Segoe UI, sans-serif; margin: 24px; color: #1a1a1a; }
+.note { max-width: 70rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+th, td { border: 1px solid #ccc; padding: 8px; vertical-align: top; }
+#log { white-space: pre-wrap; background: #f6f6f6; padding: 12px; }

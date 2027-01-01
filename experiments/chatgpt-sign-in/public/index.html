@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стенд: Sign in with ChatGPT</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Стенд Sign in with ChatGPT</h1>
+    <p>Исследовательский стенд, не приложение. Вход только через официальный DevKit, системный браузер и callback <code>127.0.0.1</code>. Пароль стенд не запрашивает.</p>
+
+    <section>
+      <h2>1. Вход</h2>
+      <p id="sessionStatus">Состояние: не подключено</p>
+      <p id="sharingStatus">Plan usage: неизвестно</p>
+      <button id="signInBtn" type="button">Continue with ChatGPT</button>
+      <button id="disconnectBtn" type="button">Отключить</button>
+    </section>
+
+    <section>
+      <h2>2. Модели</h2>
+      <button id="modelsBtn" type="button" disabled>Показать доступные модели</button>
+      <label>
+        Модель
+        <select id="modelSelect" disabled></select>
+      </label>
+    </section>
+
+    <section>
+      <h2>3. Подтверждение лимита Plus</h2>
+      <p>Перед текстовым запросом подтвердите, что расходуется только лимит вашей подписки ChatGPT Plus, а дополнительная покупка и расход credits отключены в <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">ChatGPT Settings → Usage</a>.</p>
+      <label class="check">
+        <input id="plusConfirm" type="checkbox" disabled>
+        Подтверждаю: только лимит Plus, credits не покупаю и не расходую
+      </label>
+      <button id="confirmBtn" type="button" disabled>Подтвердить лимит Plus</button>
+    </section>
+
+    <section>
+      <h2>4. Потоковый тестовый запрос</h2>
+      <label>
+        Вопрос
+        <input id="questionInput" type="text" value="Какая столица Франции?" disabled>
+      </label>
+      <button id="askBtn" type="button" disabled>Отправить потоковый запрос</button>
+      <p>Ответ:</p>
+      <pre id="answerBox">—</pre>
+      <p id="latencyBox">Задержка до первого фрагмента: —; до завершения: —</p>
+    </section>
+
+    <section>
+      <h2>Ошибка</h2>
+      <pre id="errorBox">—</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

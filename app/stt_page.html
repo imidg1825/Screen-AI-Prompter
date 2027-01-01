@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Суфлёр STT</title>
+  <style>
+    body { font-family: sans-serif; margin: 16px; }
+    #status { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div id="status">Ожидание запуска</div>
+  <button id="startBtn">Разрешить распознавание</button>
+  <pre id="text"></pre>
+  <script>
+    const statusEl = document.getElementById("status");
+    const textEl = document.getElementById("text");
+    const startBtn = document.getElementById("startBtn");
+    const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let audioCtx = null;
+    let dest = null;
+    let analyser = null;
+    let nextTime = 0;
+    let running = false;
+    let userStopped = false;
+    let sampleRate = 48000;
+    let meterTimer = null;
+    let maxRms = 0;
+
+    function setStatus(value) {
+      statusEl.textContent = value;
+    }
+
+    async function postEvent(payload) {
+      await fetch("/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function enqueuePcm(float32) {
+      if (!audioCtx || !dest || !float32.length) return;
+      const buffer = audioCtx.createBuffer(1, float32.length, sampleRate);
+      buffer.copyToChannel(float32, 0);
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(dest);
+      if (analyser) source.connect(analyser);
+      const now = audioCtx.currentTime;
+      if (nextTime < now + 0.02) nextTime = now + 0.02;
+      source.start(nextTime);
+      nextTime += buffer.duration;
+    }
+
+    async function pumpPcm() {
+      const response = await fetch("/pcm");
+      const reader = response.body.getReader();
+      let leftover = new Uint8Array(0);
+      while (running) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        const merged = new Uint8Array(leftover.length + value.length);
+        merged.set(leftover, 0);
+        merged.set(value, leftover.length);
+        const usable = merged.length - (merged.length % 4);
+        leftover = merged.slice(usable);
+        if (usable > 0) {
+          enqueuePcm(new Float32Array(merged.buffer, merged.byteOffset, usable / 4));
+        }
+      }
+    }
+
+    async function pollFlush() {
+      while (running) {
+        try {
+          const command = await fetch("/command").then((r) => r.json());
+          if (command.flush && recognition && !userStopped) {
+            recognition.stop();
+          }
+        } catch (err) {}
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
+
+    function startRecognition(track) {
+      recognition = new SpeechRecognitionCtor();
+      recognition.lang = "ru-RU";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onresult = function (event) {
+        let interim = "";
+        let finalText = "";
+        for (let i = event.resultIndex; i < event.results.length; i += 1) {
+          const piece = event.results[i][0].transcript || "";
+          if (event.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        if (interim) {
+          textEl.textContent = interim;
+          postEvent({ type: "interim", text: interim });
+        }
+        if (finalText) {
+          textEl.textContent = finalText;
+          postEvent({ type: "final", text: finalText });
+        }
+      };
+      recognition.onerror = function (event) {
+        const error = event.error || "stt-error";
+        if (error === "no-speech" || error === "aborted") {
+          postEvent({ type: "error", text: error });
+          return;
+        }
+        postEvent({ type: "error", text: error });
+        setStatus("Ошибка распознавания: " + error);
+      };
+      recognition.onend = function () {
+        if (!running || userStopped) return;
+        try {
+          recognition.start(track);
+        } catch (err) {
+          postEvent({ type: "error", text: String(err) });
+        }
+      };
+      recognition.start(track);
+    }
+
+    async function startAll() {
+      if (!SpeechRecognitionCtor) {
+        setStatus("Web Speech API недоступен");
+        await postEvent({ type: "error", text: "speech-api-missing" });
+        return;
+      }
+      userStopped = false;
+      running = true;
+      const config = await fetch("/config").then((r) => r.json());
+      sampleRate = config.sample_rate || 48000;
+      audioCtx = new AudioContext({ sampleRate });
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+      dest = audioCtx.createMediaStreamDestination();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      const track = dest.stream.getAudioTracks()[0];
+      startRecognition(track);
+      setStatus("Распознавание системного звука запущено, audio=" + audioCtx.state);
+      await postEvent({ type: "ready", audio_state: audioCtx.state, sample_rate: audioCtx.sampleRate });
+      pumpPcm().catch((err) => postEvent({ type: "error", text: String(err) }));
+      pollFlush().catch((err) => postEvent({ type: "error", text: String(err) }));
+    }
+
+    startBtn.addEventListener("click", function () {
+      startAll().catch((err) => {
+        setStatus(String(err));
+        postEvent({ type: "error", text: String(err) });
+      });
+    });
+
+    fetch("/config").then((r) => r.json()).then((cfg) => {
+      if (cfg.autostart) startBtn.click();
+    }).catch(() => {});
+  </script>
+</body>
+</html>

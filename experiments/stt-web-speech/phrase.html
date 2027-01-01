@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Тестовые вопросы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Пять тестовых вопросов</h1>
+    <p>Держите вкладку открытой. Сначала подготовьте WAV, затем запускайте стенд. Реальный созвон не использовать.</p>
+    <ol>
+      <li>Какая столица Франции?</li>
+      <li>Как в питоне открыть текстовый файл?</li>
+      <li>Сколько будет семнадцать плюс двадцать пять?</li>
+      <li>Что такое список в питоне? Пауза 2 с. И чем он отличается от кортежа?</li>
+      <li>После тишины 10 с: Зачем нужен цикл фор в питоне?</li>
+    </ol>
+    <audio id="player" preload="auto"></audio>
+    <button id="prepareBtn" type="button">Подготовить воспроизведение</button>
+    <button id="manualPlayBtn" type="button" hidden>Воспроизвести набор вопросов</button>
+    <p id="status">Ожидание подготовки</p>
+  </main>
+  <script src="phrase.js"></script>
+</body>
+</html>
