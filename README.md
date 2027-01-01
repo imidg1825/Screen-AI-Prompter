@@ -1,6 +1,8 @@
-# Экранный суфлёр
+# Экранный AI-суфлёр
 
-Экранный суфлёр распознаёт вопросы собеседника и в реальном времени выводит краткие ответы.
+Экранный AI-суфлёр распознаёт вопросы собеседника и в реальном времени выводит краткие ответы.
+
+**[Скачать для Windows — EXE, 23,7 МБ](https://github.com/imidg1825/Screen-AI-Prompter/releases/download/v1.0.0/Screen-Prompter-Windows.exe)** · [Релиз v1.0.0](https://github.com/imidg1825/Screen-AI-Prompter/releases/tag/v1.0.0)
 
 Персональный помощник для Windows. Во время согласованной встречи он слушает системный звук, распознаёт законченный вопрос и показывает короткую текстовую подсказку в небольшом окне поверх рабочего стола. Панель не озвучивает ответ и не управляет конференцией.
 
@@ -79,9 +81,9 @@ Chrome Web Speech включается отдельно: в «Настройка
 
 ## Портативный EXE для Windows
 
-Готовый файл для скачивания: `Screen-Prompter-Windows.exe`. После публикации он появится на странице GitHub Releases этого репозитория. Точный адрес страницы здесь не указывается, пока релиз не опубликован.
+Готовый файл: [Screen-Prompter-Windows.exe](https://github.com/imidg1825/Screen-AI-Prompter/releases/download/v1.0.0/Screen-Prompter-Windows.exe). Контрольная сумма SHA-256 и сведения о выпуске — на [странице релиза v1.0.0](https://github.com/imidg1825/Screen-AI-Prompter/releases/tag/v1.0.0).
 
-1. Скачайте `Screen-Prompter-Windows.exe` со страницы будущего релиза.
+1. Скачайте [Screen-Prompter-Windows.exe](https://github.com/imidg1825/Screen-AI-Prompter/releases/download/v1.0.0/Screen-Prompter-Windows.exe).
 2. Положите файл в любую папку и запустите двойным щелчком. Установка Python для этого способа не нужна.
 3. Если Windows покажет предупреждение SmartScreen, это обычная проверка неизвестного издателя. Не отключайте защиту ради запуска.
 4. Откройте «Настройки» и сохраните свои ключи. Portable EXE не содержит ключей, Word-файлов и чужих токенов.
